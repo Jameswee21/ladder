@@ -10,7 +10,7 @@
     {
       "name": "file-converter",
       "runtimeExecutable": "npx",
-      "runtimeArgs": ["-y", "http-server", "file-converter", "-p", "8317", "-c-1", "--silent"],
+      "runtimeArgs": ["-y", "http-server", "../file-converter", "-p", "8317", "-c-1", "--silent"],
       "port": 8317
     }
   ]
