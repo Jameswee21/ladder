@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>모두의 변환기 - 무료 온라인 파일 변환</title>
+<meta name="description" content="이미지, PDF, HWP, 동영상까지 브라우저에서 바로 변환하는 무료 파일 변환기. 파일이 서버로 업로드되지 않아 안전합니다.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔄</text></svg>">
+<link rel="stylesheet" href="style.css">
+<!-- 라이브러리 (필요 시점에 로드되는 것도 있음) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="#" class="logo" id="logoHome">🔄 모두의 변환기</a>
+    <span class="privacy-badge" title="모든 변환은 내 컴퓨터의 브라우저 안에서만 처리됩니다">🔒 파일이 서버로 전송되지 않아요</span>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- ===== 홈: 도구 선택 ===== -->
+  <section id="home">
+    <div class="hero">
+      <h1>필요한 변환을 골라보세요</h1>
+      <p>이미지 · PDF · 한글(HWP) · 워드 · 동영상 · 오디오 — 설치 없이 브라우저에서 바로 변환됩니다.<br>
+      파일은 서버로 업로드되지 않고 <strong>내 컴퓨터 안에서만</strong> 처리돼요.</p>
+    </div>
+
+    <h2 class="group-title">🖼️ 이미지</h2>
+    <div class="tool-grid">
+      <button class="tool-card" data-panel="panel-image">
+        <span class="tool-icon">🖼️</span>
+        <span class="tool-name">이미지 형식 변환</span>
+        <span class="tool-desc">JPG · PNG · WebP · ICO · BMP · GIF 서로 변환</span>
+      </button>
+      <button class="tool-card" data-panel="panel-image" data-preset="ico">
+        <span class="tool-icon">⭐</span>
+        <span class="tool-name">JPG/PNG → ICO</span>
+        <span class="tool-desc">파비콘(아이콘) 파일 만들기</span>
+      </button>
+      <button class="tool-card" data-panel="panel-image" data-preset="heic">
+        <span class="tool-icon">📱</span>
+        <span class="tool-name">HEIC → JPG</span>
+        <span class="tool-desc">아이폰 사진을 JPG로</span>
+      </button>
+      <button class="tool-card" data-panel="panel-img2pdf">
+        <span class="tool-icon">📄</span>
+        <span class="tool-name">이미지 → PDF</span>
+        <span class="tool-desc">여러 장의 사진을 한 PDF로</span>
+      </button>
+    </div>
+
+    <h2 class="group-title">📕 PDF</h2>
+    <div class="tool-grid">
+      <button class="tool-card" data-panel="panel-pdf2img">
+        <span class="tool-icon">🖨️</span>
+        <span class="tool-name">PDF → 이미지</span>
+        <span class="tool-desc">각 페이지를 JPG/PNG로 저장</span>
+      </button>
+      <button class="tool-card" data-panel="panel-pdfmerge">
+        <span class="tool-icon">➕</span>
+        <span class="tool-name">PDF 합치기</span>
+        <span class="tool-desc">여러 PDF를 하나로 병합</span>
+      </button>
+      <button class="tool-card" data-panel="panel-pdfsplit">
+        <span class="tool-icon">✂️</span>
+        <span class="tool-name">PDF 분할 · 추출</span>
+        <span class="tool-desc">원하는 페이지만 골라내기</span>
+      </button>
+    </div>
+
+    <h2 class="group-title">📝 문서</h2>
+    <div class="tool-grid">
+      <button class="tool-card" data-panel="panel-doc" data-preset="hwp">
+        <span class="tool-icon">📗</span>
+        <span class="tool-name">한글(HWP) → PDF</span>
+        <span class="tool-desc">HWP 문서를 미리보고 PDF로 저장</span>
+      </button>
+      <button class="tool-card" data-panel="panel-doc" data-preset="docx">
+        <span class="tool-icon">📘</span>
+        <span class="tool-name">워드(DOCX) → PDF</span>
+        <span class="tool-desc">워드 문서를 미리보고 PDF로 저장</span>
+      </button>
+    </div>
+
+    <h2 class="group-title">🎬 동영상 · 오디오 <span class="beta">베타</span></h2>
+    <div class="tool-grid">
+      <button class="tool-card" data-panel="panel-media" data-preset="mp3">
+        <span class="tool-icon">🎵</span>
+        <span class="tool-name">동영상 → MP3</span>
+        <span class="tool-desc">영상에서 음원만 추출</span>
+      </button>
+      <button class="tool-card" data-panel="panel-media" data-preset="gif">
+        <span class="tool-icon">🎞️</span>
+        <span class="tool-name">동영상 → GIF</span>
+        <span class="tool-desc">움직이는 GIF 만들기</span>
+      </button>
+      <button class="tool-card" data-panel="panel-media" data-preset="mp4">
+        <span class="tool-icon">🎬</span>
+        <span class="tool-name">동영상 → MP4</span>
+        <span class="tool-desc">MOV · AVI · WebM을 MP4로</span>
+      </button>
+      <button class="tool-card" data-panel="panel-media" data-preset="wav">
+        <span class="tool-icon">🎧</span>
+        <span class="tool-name">오디오 변환</span>
+        <span class="tool-desc">MP3 · WAV · AAC 서로 변환</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ===== 패널 공통 구조: 드롭존 + 옵션 + 변환 버튼 + 결과 ===== -->
+
+  <!-- 이미지 형식 변환 -->
+  <section class="panel" id="panel-image" hidden>
+    <button class="back-btn">← 처음으로</button>
+    <h2>🖼️ 이미지 형식 변환</h2>
+    <p class="desc">JPG, PNG, WebP, BMP, GIF, ICO, HEIC 파일을 원하는 형식으로 바꿉니다. 여러 장을 한 번에 변환할 수 있어요.</p>
+    <div class="dropzone" data-for="input-image">
+      <span class="dz-icon">📂</span>
+      <p><strong>클릭</strong>하거나 파일을 <strong>끌어다 놓으세요</strong></p>
+      <p class="dz-hint">JPG · PNG · WebP · BMP · GIF · ICO · HEIC</p>
+    </div>
+    <input type="file" id="input-image" accept=".jpg,.jpeg,.png,.webp,.bmp,.gif,.ico,.heic,.heif,image/*" multiple hidden>
+    <ul class="filelist" id="list-image"></ul>
+    <div class="options">
+      <label>변환할 형식
+        <select id="imageFormat">
+          <option value="image/png">PNG</option>
+          <option value="image/jpeg">JPG</option>
+          <option value="image/webp">WebP</option>
+          <option value="ico">ICO (아이콘)</option>
+        </select>
+      </label>
+      <label id="imageQualityWrap"><span>품질 <span id="imageQualityVal">90</span>%</span>
+        <input type="range" id="imageQuality" min="10" max="100" value="90">
+      </label>
+      <fieldset id="icoSizesWrap" hidden>
+        <legend>ICO에 포함할 크기</legend>
+        <label class="chk"><input type="checkbox" value="16" checked>16px</label>
+        <label class="chk"><input type="checkbox" value="32" checked>32px</label>
+        <label class="chk"><input type="checkbox" value="48" checked>48px</label>
+        <label class="chk"><input type="checkbox" value="64">64px</label>
+        <label class="chk"><input type="checkbox" value="128">128px</label>
+        <label class="chk"><input type="checkbox" value="256">256px</label>
+      </fieldset>
+    </div>
+    <button class="convert-btn" id="btn-image">변환하기</button>
+    <p class="status" id="status-image"></p>
+    <div class="results" id="results-image"></div>
+  </section>
+
+  <!-- 이미지 → PDF -->
+  <section class="panel" id="panel-img2pdf" hidden>
+    <button class="back-btn">← 처음으로</button>
+    <h2>📄 이미지 → PDF</h2>
+    <p class="desc">여러 장의 이미지를 순서대로 담은 PDF 한 개를 만듭니다. 목록에서 ▲▼로 순서를 바꿀 수 있어요.</p>
+    <div class="dropzone" data-for="input-img2pdf">
+      <span class="dz-icon">📂</span>
+      <p><strong>클릭</strong>하거나 이미지를 <strong>끌어다 놓으세요</strong></p>
+      <p class="dz-hint">JPG · PNG · WebP · BMP · GIF · HEIC</p>
+    </div>
+    <input type="file" id="input-img2pdf" accept=".jpg,.jpeg,.png,.webp,.bmp,.gif,.heic,.heif,image/*" multiple hidden>
+    <ul class="filelist" id="list-img2pdf"></ul>
+    <div class="options">
+      <label>페이지 크기
+        <select id="pdfPageSize">
+          <option value="a4">A4 세로</option>
+          <option value="a4l">A4 가로</option>
+          <option value="fit">이미지 크기 그대로</option>
+        </select>
+      </label>
+    </div>
+    <button class="convert-btn" id="btn-img2pdf">PDF 만들기</button>
+    <p class="status" id="status-img2pdf"></p>
+    <div class="results" id="results-img2pdf"></div>
+  </section>
+
+  <!-- PDF → 이미지 -->
+  <section class="panel" id="panel-pdf2img" hidden>
+    <button class="back-btn">← 처음으로</button>
+    <h2>🖨️ PDF → 이미지</h2>
+    <p class="desc">PDF의 각 페이지를 JPG 또는 PNG 이미지로 저장합니다. 페이지가 여러 장이면 ZIP으로 한 번에 받을 수 있어요.</p>
+    <div class="dropzone" data-for="input-pdf2img">
+      <span class="dz-icon">📂</span>
+      <p><strong>클릭</strong>하거나 PDF를 <strong>끌어다 놓으세요</strong></p>
+      <p class="dz-hint">PDF 파일 1개</p>
+    </div>
+    <input type="file" id="input-pdf2img" accept=".pdf,application/pdf" hidden>
+    <ul class="filelist" id="list-pdf2img"></ul>
+    <div class="options">
+      <label>이미지 형식
+        <select id="pdf2imgFormat">
+          <option value="image/jpeg">JPG</option>
+          <option value="image/png">PNG</option>
+        </select>
+      </label>
+      <label>해상도(배율)
+        <select id="pdf2imgScale">
+          <option value="1">보통 (1x)</option>
+          <option value="2" selected>선명 (2x)</option>
+          <option value="3">최고 (3x)</option>
+        </select>
+      </label>
+    </div>
+    <button class="convert-btn" id="btn-pdf2img">변환하기</button>
+    <p class="status" id="status-pdf2img"></p>
+    <div class="results" id="results-pdf2img"></div>
+  </section>
+
+  <!-- PDF 합치기 -->
+  <section class="panel" id="panel-pdfmerge" hidden>
+    <button class="back-btn">← 처음으로</button>
+    <h2>➕ PDF 합치기</h2>
+    <p class="desc">여러 개의 PDF를 목록 순서대로 하나로 병합합니다. ▲▼ 버튼으로 순서를 바꿀 수 있어요.</p>
+    <div class="dropzone" data-for="input-pdfmerge">
+      <span class="dz-icon">📂</span>
+      <p><strong>클릭</strong>하거나 PDF를 <strong>끌어다 놓으세요</strong></p>
+      <p class="dz-hint">PDF 파일 2개 이상</p>
+    </div>
+    <input type="file" id="input-pdfmerge" accept=".pdf,application/pdf" multiple hidden>
+    <ul class="filelist" id="list-pdfmerge"></ul>
+    <button class="convert-btn" id="btn-pdfmerge">합치기</button>
+    <p class="status" id="status-pdfmerge"></p>
+    <div class="results" id="results-pdfmerge"></div>
+  </section>
+
+  <!-- PDF 분할 -->
+  <section class="panel" id="panel-pdfsplit" hidden>
+    <button class="back-btn">← 처음으로</button>
+    <h2>✂️ PDF 분할 · 추출</h2>
+    <p class="desc">원하는 페이지만 뽑아 새 PDF를 만들거나, 모든 페이지를 낱장 PDF로 나눕니다.</p>
+    <div class="dropzone" data-for="input-pdfsplit">
+      <span class="dz-icon">📂</span>
+      <p><strong>클릭</strong>하거나 PDF를 <strong>끌어다 놓으세요</strong></p>
+      <p class="dz-hint">PDF 파일 1개</p>
+    </div>
+    <input type="file" id="input-pdfsplit" accept=".pdf,application/pdf" hidden>
+    <ul class="filelist" id="list-pdfsplit"></ul>
+    <div class="options">
+      <label>방식
+        <select id="splitMode">
+          <option value="range">선택한 페이지만 추출</option>
+          <option value="each">모든 페이지를 낱장으로 분할 (ZIP)</option>
+        </select>
+      </label>
+      <label id="splitRangeWrap">페이지 (예: 1-3,5,8)
+        <input type="text" id="splitRange" placeholder="1-3,5">
+      </label>
+    </div>
+    <button class="convert-btn" id="btn-pdfsplit">실행</button>
+    <p class="status" id="status-pdfsplit"></p>
+    <div class="results" id="results-pdfsplit"></div>
+  </section>
+
+  <!-- HWP / DOCX → PDF -->
+  <section class="panel" id="panel-doc" hidden>
+    <button class="back-btn">← 처음으로</button>
+    <h2>📝 한글(HWP) · 워드(DOCX) → PDF</h2>
+    <p class="desc">문서를 아래에 미리 그려드립니다. 확인 후 <strong>"PDF로 저장"</strong> 버튼을 누르면 인쇄 창이 열리는데,
+      프린터 대상에서 <strong>"PDF로 저장"</strong>을 선택하면 됩니다.</p>
+    <p class="note">ℹ️ HWP는 5.0 형식(일반 .hwp)만 지원됩니다. <strong>.hwpx</strong> 파일은 한글 프로그램에서 "다른 이름으로 저장 → HWP"로 저장한 뒤 이용해 주세요. 복잡한 서식은 원본과 조금 다르게 보일 수 있습니다.</p>
+    <div class="dropzone" data-for="input-doc">
+      <span class="dz-icon">📂</span>
+      <p><strong>클릭</strong>하거나 문서를 <strong>끌어다 놓으세요</strong></p>
+      <p class="dz-hint">.hwp 또는 .docx 파일 1개</p>
+    </div>
+    <input type="file" id="input-doc" accept=".hwp,.docx" hidden>
+    <ul class="filelist" id="list-doc"></ul>
+    <button class="convert-btn" id="btn-doc">미리보기 열기</button>
+    <button class="convert-btn secondary" id="btn-doc-print" hidden>🖨️ PDF로 저장 (인쇄)</button>
+    <p class="status" id="status-doc"></p>
+    <div id="docRender"></div>
+  </section>
+
+  <!-- 동영상 / 오디오 -->
+  <section class="panel" id="panel-media" hidden>
+    <button class="back-btn">← 처음으로</button>
+    <h2>🎬 동영상 · 오디오 변환 <span class="beta">베타</span></h2>
+    <p class="desc">브라우저 안에서 FFmpeg 엔진으로 변환합니다. 처음 한 번은 엔진(약 31MB)을 내려받아 다소 걸리고,
+      파일이 크면 변환에 시간이 걸릴 수 있어요. <strong>200MB 이하</strong> 파일을 권장합니다.</p>
+    <div class="dropzone" data-for="input-media">
+      <span class="dz-icon">📂</span>
+      <p><strong>클릭</strong>하거나 파일을 <strong>끌어다 놓으세요</strong></p>
+      <p class="dz-hint">MP4 · MOV · AVI · WebM · MKV · MP3 · WAV · M4A 등</p>
+    </div>
+    <input type="file" id="input-media" accept="video/*,audio/*,.mkv,.avi,.mov,.webm,.mp4,.mp3,.wav,.m4a,.aac,.ogg,.flac" hidden>
+    <ul class="filelist" id="list-media"></ul>
+    <div class="options">
+      <label>변환할 형식
+        <select id="mediaFormat">
+          <option value="mp3">MP3 (음원 추출/변환)</option>
+          <option value="wav">WAV</option>
+          <option value="m4a">AAC (M4A)</option>
+          <option value="mp4">MP4 (동영상)</option>
+          <option value="gif">GIF (움짤)</option>
+        </select>
+      </label>
+      <div id="gifOptions" hidden>
+        <label>GIF 초당 프레임
+          <select id="gifFps"><option>8</option><option selected>10</option><option>15</option></select>
+        </label>
+        <label>GIF 가로 크기
+          <select id="gifWidth"><option>320</option><option selected>480</option><option>640</option></select>
+        </label>
+        <label>길이 제한(초, 비우면 전체)
+          <input type="number" id="gifDuration" min="1" max="60" placeholder="예: 5">
+        </label>
+      </div>
+    </div>
+    <button class="convert-btn" id="btn-media">변환하기</button>
+    <p class="status" id="status-media"></p>
+    <div class="progressbar" id="mediaProgress" hidden><div></div></div>
+    <div class="results" id="results-media"></div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>모든 변환은 방문자의 브라우저 안에서 처리되며, 파일은 어떤 서버에도 전송·저장되지 않습니다.</p>
+  </div>
+</footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>

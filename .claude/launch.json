@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "ladder",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["serve", "-s", ".", "-p", "3000", "--no-clipboard"],
+      "port": 3000
+    },
+    {
+      "name": "file-converter",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["-y", "http-server", "file-converter", "-p", "8317", "-c-1", "--silent"],
+      "port": 8317
+    }
+  ]
+}
